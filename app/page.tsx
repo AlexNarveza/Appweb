@@ -1,7 +1,9 @@
-import { getProducts } from "@/services/products-service";
+import { getAllProducts } from "@/app/api/products/dataSource";
 import Link from "next/link";
 import { Card } from "@heroui/react";
 import type { Product } from "@/types";
+
+export const dynamic = "force-dynamic";
 
 export default async function ProductsPage({
   searchParams,
@@ -13,7 +15,7 @@ export default async function ProductsPage({
 
   let products: Product[] = [];
   try {
-    const data = await getProducts();
+    const data = await getAllProducts(query || null);
     products = Array.isArray(data) ? data : [];
   } catch (e) {
     console.error("Error cargando productos:", e);
