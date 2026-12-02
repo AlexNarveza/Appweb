@@ -1,10 +1,11 @@
-import { getProductById } from "@/services/products-service";
+import { getProductByid } from "@/app/api/products/dataSource";
 import { title } from "@/components/primitives";
 import { Avatar, Card } from "@heroui/react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProductActions } from "@/components/product-actions";
 
+export const dynamic = "force-dynamic";
 interface PageProps {
   params: Promise<{ id: string }>;
 }
@@ -18,11 +19,12 @@ export default async function ProductDetailPage({ params }: PageProps) {
   }
 
   let response: any = null;
-  try {
-    response = await getProductById(id);
-  } catch {
-    return notFound();
-  }
+try {
+  response = await getProductByid(numericId);
+} catch (error) {
+  console.error("Error cargando detalle de producto:", error);
+  return notFound();
+}
 
   // Soporta respuesta directa, arreglo [product] o { product } / { data }
   const product = Array.isArray(response)
